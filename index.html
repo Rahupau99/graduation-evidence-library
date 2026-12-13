@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does the Graduation approach work?</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0 auto;max-width:1100px;padding:16px;color:#1d2733;background:#fff}
+.f{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}label{font-size:13px;display:flex;flex-direction:column;gap:4px}
+select,input{padding:6px;min-width:170px;font:inherit}
+.c{border:1px solid #d5dbe3;border-radius:8px;padding:12px;margin:10px 0}.c h2{font-size:16px;margin:0 0 4px}
+.m{font-size:13px;color:#566}.tag{font-size:12px;border:1px solid #aab;border-radius:10px;padding:1px 8px;margin-right:6px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.cards .c{margin:0}.big{font-size:30px;font-weight:600;margin:4px 0}
+.row{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.bar{height:12px;background:#2a78d6;border-radius:0 4px 4px 0}.bar.b{background:#eb6834;margin-top:2px}
+.line{display:flex;align-items:center;gap:6px}.key{display:inline-block;width:10px;height:10px;margin:0 4px 0 12px}
+summary{font-size:18px;font-weight:600;cursor:pointer;margin:24px 0}
+</style></head><body>
+<h1>Does the Graduation approach work?</h1>
+<p>Graduation gives very poor households a package of support, such as an asset or cash, food or cash support, training, coaching and savings. Here are the short answers.</p>
+<div class="cards">
+<div class="c"><h2>Does it pay back?</h2><div class="big">5 of 6</div>countries in a six-country trial had benefits larger than costs. Honduras did not. <a href="https://economics.mit.edu/sites/default/files/2022-08/science.1260799.pdf">Source</a></div>
+<div class="c"><h2>Across many studies</h2><div class="big">4.34×</div>estimated consumption benefit per unit of cost, in the authors' preferred scenario. Other assumptions give 2.51× to 9.55×. <a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">Source</a></div>
+<div class="c"><h2>Which parts matter?</h2>Programmes with all five components tend to do better, especially on assets. Apart from large transfers, no single component is consistently shown to be necessary. <a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">Source</a></div>
+<div class="c"><h2>Can governments run it?</h2>Government-led programmes show smaller gains in consumption and income, but similar value for money because they cost less. <a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">Source</a></div>
+</div>
+<h2>What does it cost per household?</h2>
+<p class="m">Total cost in the six-country trial, USD adjusted for purchasing power (2014). Draft figures, awaiting a second check.</p><div id="costs"></div>
+<h2>What improves, and does it last?</h2>
+<p class="m"><span class="key" style="background:#2a78d6;margin-left:0"></span>About 2 years after the asset transfer<span class="key" style="background:#eb6834"></span>About 3 years after. Longer bar means a bigger effect, in standard deviations (SD). Six countries pooled; draft figures. Small values, such as physical health, may not be statistically meaningful.</p><div id="effects"></div>
+<details><summary>Read the studies</summary>
+<div class="f">
+<label>Search<input id="q"></label>
+<label>Evidence type<select id="type"></select></label>
+<label>Country / region<select id="country"></select></label>
+<label>Vintage<select id="vintage"></select></label>
+<label>Component tested<select id="comp"></select></label>
+</div>
+<p id="count" class="m">Loading…</p><div id="list"></div></details>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const COMPS=['consumption_support','asset_or_cash','training','coaching','savings','health'];
+const $=id=>document.getElementById(id);
+const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const clean=v=>String(v??'').trim();
+function options(id,values){$(id).append(new Option('All',''));[...new Set(values.filter(Boolean))].sort().forEach(v=>$(id).append(new Option(v.replaceAll('_',' '),v)))}
+async function main(){
+  const res=await fetch('library.xlsx',{cache:'no-store'});
+  if(!res.ok) throw new Error('library.xlsx not found');
+  const wb=XLSX.read(await res.arrayBuffer());
+  const sheet=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}):[];
+  const arms=sheet('arms');
+  const rows=sheet('Evidence Library').filter(r=>r.ID && clean(r.publish).startsWith('yes')).map(r=>({
+    ...r, type:clean(r['Evidence type']), country:clean(r['Country / region']),
+    vintage:Number(r.Year)>=2020?'Recent (2020+)':'Earlier (pre-2020)',
+    comps:COMPS.filter(c=>arms.some(a=>a.study_id===r.ID && clean(a[c])==='yes'))}));
+  const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+  function chart(id,items){
+    const max=Math.max(...items.flatMap(i=>i.v));
+    $(id).replaceChildren(...items.map(i=>{
+      const row=el('div','','row'),box=el('div');
+      i.v.forEach((v,n)=>{const line=el('div','','line'),bar=el('div','',n?'bar b':'bar');bar.style.width=(v/max*85)+'%';bar.title=i.name+': '+i.fmt(v);line.append(bar,el('span',i.fmt(v)));box.append(line)});
+      row.append(el('div',i.name),box);return row}));
+  }
+  const names={'G-001_ETH':'Ethiopia','G-001_GHA':'Ghana','G-001_HND':'Honduras','G-001_IND':'India','G-001_PAK':'Pakistan','G-001_PER':'Peru'};
+  chart('costs',sheet('costs').filter(r=>names[r.arm_id]&&r.cost_type==='total per household').map(r=>({name:names[r.arm_id],v:[Number(r.amount)],fmt:v=>'$'+v.toLocaleString('en-US')})).sort((x,y)=>x.v[0]-y.v[0]));
+  const eff={};
+  sheet('effects').filter(r=>r.arm_id==='G-001_POOL'&&r.effect_sd!=='').forEach(r=>(eff[r.outcome_domain]??=[])[Number(r.months_since_transfer)===24?0:1]=Number(r.effect_sd));
+  chart('effects',Object.entries(eff).map(([k,v])=>({name:cap(k),v,fmt:x=>x.toFixed(2)})).sort((x,y)=>y.v[0]-x.v[0]));
+  options('type',rows.map(r=>r.type));
+  options('country',rows.flatMap(r=>r.country.split(',').map(s=>s.trim())));
+  options('vintage',rows.map(r=>r.vintage));
+  options('comp',COMPS);
+  function draw(){
+    const q=$('q').value.toLowerCase(),t=$('type').value,c=$('country').value,v=$('vintage').value,k=$('comp').value;
+    const shown=rows.filter(r=>(!t||r.type===t)&&(!c||r.country.split(',').map(s=>s.trim()).includes(c))&&(!v||r.vintage===v)&&(!k||r.comps.includes(k))
+      &&(!q||[r.Title,r.Authors,r['Key findings (paraphrased)']].join(' ').toLowerCase().includes(q)));
+    $('count').textContent=shown.length+' of '+rows.length+' studies';
+    $('list').replaceChildren(...shown.map(r=>{
+      const d=el('div','','c');
+      d.append(el('h2',r.Title),el('div',[r.Authors,r.Year,r['Source / publisher']].filter(Boolean).join(' · '),'m'),el('p',r['Key findings (paraphrased)']));
+      [r.type,r.country,r.status_code].filter(Boolean).forEach(x=>d.append(el('span',x,'tag')));
+      const url=clean(r['DOI Link'])||clean(r['PDF Link']);
+      if(/^https?:\/\//.test(url)){const a=el('a','Open study');a.href=url;d.append(a)}
+      return d}));
+  }
+  document.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',draw));draw();
+}
+main().catch(e=>$('count').textContent='Could not load the data: '+e.message);
+</script></body></html>
