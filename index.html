@@ -26,8 +26,8 @@ const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=
 const clean=v=>String(v??'').trim();
 function options(id,values){$(id).append(new Option('All',''));[...new Set(values.filter(Boolean))].sort().forEach(v=>$(id).append(new Option(v.replaceAll('_',' '),v)))}
 async function main(){
-  const res=await fetch('data/library.xlsx',{cache:'no-store'});
-  if(!res.ok) throw new Error('data/library.xlsx not found');
+  const res=await fetch('library.xlsx',{cache:'no-store'});
+  if(!res.ok) throw new Error('library.xlsx not found');
   const wb=XLSX.read(await res.arrayBuffer());
   const sheet=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}):[];
   const arms=sheet('arms');
