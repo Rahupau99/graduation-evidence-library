@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graduation Approach Evidence</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0 auto;max-width:1100px;padding:16px;color:#1d2733;background:#fff}
+.f{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}label{font-size:13px;display:flex;flex-direction:column;gap:4px}
+select,input{padding:6px;min-width:170px;font:inherit}
+.c{border:1px solid #d5dbe3;border-radius:8px;padding:12px;margin:10px 0}.c h2{font-size:16px;margin:0 0 4px}
+.m{font-size:13px;color:#566}.tag{font-size:12px;border:1px solid #aab;border-radius:10px;padding:1px 8px;margin-right:6px}
+</style></head><body>
+<h1>Graduation Approach Evidence</h1>
+<p>Searchable library of studies. Entries marked "partly verified" need checking before citing.</p>
+<div class="f">
+<label>Search<input id="q"></label>
+<label>Evidence type<select id="type"></select></label>
+<label>Country / region<select id="country"></select></label>
+<label>Vintage<select id="vintage"></select></label>
+<label>Component tested<select id="comp"></select></label>
+</div>
+<p id="count" class="m">Loading…</p><div id="list"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const COMPS=['consumption_support','asset_or_cash','training','coaching','savings','health'];
+const $=id=>document.getElementById(id);
+const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const clean=v=>String(v??'').trim();
+function options(id,values){$(id).append(new Option('All',''));[...new Set(values.filter(Boolean))].sort().forEach(v=>$(id).append(new Option(v.replaceAll('_',' '),v)))}
+async function main(){
+  const res=await fetch('data/library.xlsx',{cache:'no-store'});
+  if(!res.ok) throw new Error('data/library.xlsx not found');
+  const wb=XLSX.read(await res.arrayBuffer());
+  const sheet=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}):[];
+  const arms=sheet('arms');
+  const rows=sheet('Evidence Library').filter(r=>r.ID && clean(r.publish).startsWith('yes')).map(r=>({
+    ...r, type:clean(r['Evidence type']), country:clean(r['Country / region']),
+    vintage:Number(r.Year)>=2020?'Recent (2020+)':'Earlier (pre-2020)',
+    comps:COMPS.filter(c=>arms.some(a=>a.study_id===r.ID && clean(a[c])==='yes'))}));
+  options('type',rows.map(r=>r.type));
+  options('country',rows.flatMap(r=>r.country.split(',').map(s=>s.trim())));
+  options('vintage',rows.map(r=>r.vintage));
+  options('comp',COMPS);
+  function draw(){
+    const q=$('q').value.toLowerCase(),t=$('type').value,c=$('country').value,v=$('vintage').value,k=$('comp').value;
+    const shown=rows.filter(r=>(!t||r.type===t)&&(!c||r.country.split(',').map(s=>s.trim()).includes(c))&&(!v||r.vintage===v)&&(!k||r.comps.includes(k))
+      &&(!q||[r.Title,r.Authors,r['Key findings (paraphrased)']].join(' ').toLowerCase().includes(q)));
+    $('count').textContent=shown.length+' of '+rows.length+' studies';
+    $('list').replaceChildren(...shown.map(r=>{
+      const d=el('div','','c');
+      d.append(el('h2',r.Title),el('div',[r.Authors,r.Year,r['Source / publisher']].filter(Boolean).join(' · '),'m'),el('p',r['Key findings (paraphrased)']));
+      [r.type,r.country,r.status_code].filter(Boolean).forEach(x=>d.append(el('span',x,'tag')));
+      const url=clean(r['DOI Link'])||clean(r['PDF Link']);
+      if(/^https?:\/\//.test(url)){const a=el('a','Open study');a.href=url;d.append(a)}
+      return d}));
+  }
+  document.querySelectorAll('select,input').forEach(e=>e.addEventListener('input',draw));draw();
+}
+main().catch(e=>$('count').textContent='Could not load the data: '+e.message);
+</script></body></html>
