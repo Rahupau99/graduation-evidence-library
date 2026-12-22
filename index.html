@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Does the Graduation approach work?</title>
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#111;--mute:#5b6878;--line:#dcdfe4;--a:#2a78d6;--b:#eb6834;--seg:#eef0f3;--onA:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#000;--ink:#fff;--mute:#a3acb8;--line:#2b2f36;--a:#5aa2f0;--b:#f08a5d;--seg:#1c1f24;--onA:#000}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:var(--a)}.wrap{max-width:1100px;margin:0 auto;padding:0 16px 48px}
+header{padding:24px 0 20px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(26px,4vw,40px);margin:8px 0 8px;line-height:1.15;max-width:640px}
+.lead{max-width:640px;color:var(--mute);margin:0}
+.seg{display:inline-flex;background:var(--seg);border-radius:999px;padding:4px;gap:2px}
+.seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.seg button:focus-visible,.tabs button:focus-visible,.pill:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.modehint{font-size:13px;color:var(--mute);margin:8px 0 0;text-align:right}
+main{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card h2{font-size:14px;margin:0;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:38px;font-weight:700;margin:4px 0;color:var(--a)}.card p{margin:4px 0}.deep-note{font-size:13px;color:var(--mute)}
+section.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px;}
+section.panel h2{margin:0 0 4px;font-size:20px}.m{font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:6px;margin:10px 0 14px;flex-wrap:wrap}
+.tabs button,.pill{border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed=true],.pill[aria-pressed=true]{background:var(--a);border-color:var(--a);color:var(--onA)}
+.row{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:center;margin:8px 0;font-size:14px;transition:opacity .25s}
+.row.dim{opacity:.25}.row.sel .name{font-weight:700}.name small{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.ln{display:flex;align-items:center;gap:8px;margin:2px 0}
+.bar{height:14px;border-radius:0 6px 6px 0;background:var(--a);width:0;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.bar.b{background:var(--b)}.bar.ns{background:repeating-linear-gradient(45deg,var(--a),var(--a) 4px,transparent 4px,transparent 7px);border:1px solid var(--a)}
+.bar.b.ns{background:repeating-linear-gradient(45deg,var(--b),var(--b) 4px,transparent 4px,transparent 7px);border-color:var(--b)}
+.row button{all:unset;cursor:pointer;display:contents}.clickable{cursor:pointer}
+.slider{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 10px}.slider input{width:min(320px,100%)}
+.out{font-weight:700;color:var(--a)}
+.detail{margin-top:10px;padding:10px 12px;border-left:4px solid var(--a);background:var(--seg);border-radius:6px;font-size:14px;min-height:20px}
+.key{display:inline-block;width:10px;height:10px;margin:0 4px 0 12px;border-radius:2px}
+body.glimpse .deep{display:none!important}body:not(.glimpse) .quick{display:none!important}
+.f{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}label{font-size:13px;display:flex;flex-direction:column;gap:4px}
+select,input[type=text]{padding:7px;min-width:170px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.study{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:var(--card)}
+.study h3{font-size:16px;margin:0 0 4px}.tag{font-size:12px;border:1px solid var(--line);border-radius:10px;padding:1px 8px;margin-right:6px;color:var(--mute)}
+.cta{margin-top:18px;text-align:center}.cta button{border:0;background:var(--a);color:var(--onA);font:inherit;padding:10px 20px;border-radius:999px;cursor:pointer}
+@media(max-width:560px){.row{grid-template-columns:105px 1fr}.modehint{text-align:left}}
+@media(prefers-reduced-motion:reduce){.bar,.card,.row{transition:none}}
+</style></head><body class="glimpse">
+<header><div class="wrap">
+ <div class="top"><div><h1>Does the Graduation approach work?</h1>
+ <p class="lead">Graduation gives very poor households a package of support: an asset or cash, food or cash support, training, coaching and savings.</p></div>
+ <div><div class="seg" role="group" aria-label="Reading mode"><button id="mg" aria-pressed="true">Quick glimpse</button><button id="md" aria-pressed="false">Deep dive with papers</button></div>
+ <p class="modehint" id="hint">Short answers and two charts.</p><p class="modehint" id="upd"></p></div></div>
+</div></header>
+<div class="wrap"><main>
+<div class="cards">
+ <div class="card"><h2>Does it pay back?</h2><div class="big">5 of 6</div><p>countries in one six-country trial had benefits larger than costs. Honduras did not.</p><p class="deep deep-note">Trial by Banerjee, Duflo and colleagues, 10,495 participants. <a href="https://economics.mit.edu/sites/default/files/2022-08/science.1260799.pdf">Read the paper</a></p></div>
+ <div class="card"><h2>Across many studies</h2><div class="big">4.34×</div><p>estimated benefit per unit of cost (preferred scenario).</p><p class="deep deep-note">Other assumptions give 2.51× to 9.55×. Counts consumption benefits only. <a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">Read the meta-analysis</a></p></div>
+ <div class="card"><h2>Which parts matter?</h2><div class="big">All 5</div><p>Programmes with all five components tend to do better, especially on assets.</p><p class="deep deep-note">Apart from large transfers, no single component is consistently shown to be necessary or unnecessary. <a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">Source</a></p></div>
+ <div class="card"><h2>Can governments run it?</h2><div class="big">Yes, cheaper</div><p>Government-led programmes cost less, so value for money is similar.</p><p class="deep deep-note">They show smaller consumption and income gains. <a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">Source</a></p></div>
+</div>
+
+<section class="panel"><h2>Explore the numbers</h2>
+ <div class="tabs" role="group" aria-label="Chart"><button id="tc" aria-pressed="true">Cost</button><button id="te" aria-pressed="false">What improves</button></div>
+ <div id="costView">
+  <div class="slider"><label for="bud" style="flex-direction:row;align-items:center;gap:8px">My budget per household <input id="bud" type="range" min="1000" max="6000" step="100" value="6000"></label><span class="out" id="budOut"></span></div>
+  <p class="m">Total cost per household in each country of the trial, USD adjusted for purchasing power (2014). Click a country for detail. <span class="deep">Draft figures, awaiting a second check.</span></p>
+  <div id="costs"></div><div class="detail" id="cdetail">Click a country to see how its cost compares.</div>
+ </div>
+ <div id="effView" hidden>
+  <div class="tabs" role="group" aria-label="Follow-up"><button class="pill" data-w="0" aria-pressed="false">About 2 years</button><button class="pill" data-w="1" aria-pressed="false">About 3 years</button><button class="pill" data-w="2" aria-pressed="true">Both</button></div>
+  <p class="m">Longer bar means a bigger effect, in standard deviations. Six countries pooled. Striped bars are not statistically significant.<span class="key" style="background:var(--a)"></span>2 years<span class="key" style="background:var(--b)"></span>3 years after the asset transfer. <span class="deep">Draft figures; compare with Table 3 of the paper.</span></p>
+  <div id="effects"></div><div class="detail" id="edetail">Click an outcome to see what it measures.</div>
+ </div>
+</section>
+
+<section class="panel deep"><h2>The studies</h2>
+ <p class="m">Entries marked "partly verified" need checking before you cite them.</p>
+ <div class="f"><label>Search<input type="text" id="q"></label><label>Evidence type<select id="type"></select></label><label>Country / region<select id="country"></select></label><label>Vintage<select id="vintage"></select></label><label>Component tested<select id="comp"></select></label></div>
+ <p id="count" class="m">Loading…</p><div id="list"></div>
+</section>
+<p class="cta quick"><button id="more">Want the papers behind these answers? Deep dive</button></p>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+const COMPS=['consumption_support','asset_or_cash','training','coaching','savings','health'];
+const $=id=>document.getElementById(id);
+const el=(t,text,cls)=>{const e=document.createElement(t);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+const clean=v=>String(v??'').trim();
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+function options(id,values){$(id).append(new Option('All',''));[...new Set(values.filter(Boolean))].sort().forEach(v=>$(id).append(new Option(v.replaceAll('_',' '),v)))}
+function setMode(deep){
+  document.body.classList.toggle('glimpse',!deep);
+  $('mg').setAttribute('aria-pressed',String(!deep));$('md').setAttribute('aria-pressed',String(deep));
+  $('hint').textContent=deep?'Everything: sources, caveats and the full study list.':'Short answers and two charts.';
+  history.replaceState(null,'',deep?'#deep':'#glimpse');
+}
+$('mg').onclick=()=>setMode(false);$('md').onclick=()=>{setMode(true)};
+$('more').onclick=()=>{setMode(true);scrollTo({top:0,behavior:'smooth'})};
+setMode(location.hash==='#deep');
+const WHAT={'income and revenues':'Household income and business revenue.','financial inclusion':'Savings and access to financial services.','assets':'What the household owns, such as livestock and tools.','consumption':'Spending on food and other goods per person.','food security':'Whether the household has enough to eat.','mental health':'Measures such as stress and happiness.','time spent working':'Hours worked, a sign of more productive activity.','political involvement':'Taking part in local decisions and voting.','women empowerment':'Women having a say in household decisions.','physical health':'Reported physical health.'};
+const NS={'physical health':[1,1],'women empowerment':[0,1]};
+function bars(id,items,onpick){
+  const max=Math.max(...items.flatMap(i=>i.v.filter(x=>x!=null)));
+  const box=$(id);box.replaceChildren();const rows=[];
+  items.forEach(i=>{
+    const row=el('div','','row clickable');row.tabIndex=0;row.setAttribute('role','button');
+    const nm=el('div','','name');nm.append(i.name);const b=el('div');
+    i.v.forEach((v,n)=>{if(v==null)return;const ln=el('div','','ln'),bar=el('div','',n?'bar b':'bar');
+      if(i.ns&&i.ns[n])bar.classList.add('ns');bar.dataset.w=(v/max*85);bar.title=i.name+': '+i.fmt(v);ln.append(bar,el('span',i.fmt(v)));b.append(ln)});
+    row.append(nm,b);rows.push([row,i]);box.append(row);
+    const pick=()=>{rows.forEach(([r])=>r.classList.remove('sel'));row.classList.add('sel');onpick(i)};
+    row.onclick=pick;row.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}};
+  });
+  requestAnimationFrame(()=>requestAnimationFrame(()=>box.querySelectorAll('.bar').forEach(b=>b.style.width=b.dataset.w+'%')));
+  return rows;
+}
+async function main(){
+  const res=await fetch('library.xlsx',{cache:'no-store'});
+  if(!res.ok) throw new Error('library.xlsx not found');
+  const lm=res.headers.get('Last-Modified');
+  if(lm&&!isNaN(new Date(lm)))$('upd').textContent='Last updated '+new Date(lm).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const wb=XLSX.read(await res.arrayBuffer());
+  const sheet=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}):[];
+  // costs
+  const names={'G-001_ETH':'Ethiopia','G-001_GHA':'Ghana','G-001_HND':'Honduras','G-001_IND':'India','G-001_PAK':'Pakistan','G-001_PER':'Peru'};
+  const cost=sheet('costs').filter(r=>names[r.arm_id]&&r.cost_type==='total per household').map(r=>({name:names[r.arm_id],amt:Number(r.amount)})).sort((x,y)=>x.amt-y.amt);
+  if(cost.length){
+    const lo=cost[0],fmt=x=>'$'+x.toLocaleString('en-US');
+    const rows=bars('costs',cost.map(c=>({name:c.name,v:[c.amt],fmt,amt:c.amt})),i=>{
+      $('cdetail').textContent=i.name+': '+fmt(i.amt)+' per household, about '+(i.amt/lo.amt).toFixed(1)+' times '+lo.name+"'s cost ("+fmt(lo.amt)+'). Costs depend on local prices, wages and who delivers the programme.'});
+    const upd=()=>{const b=Number($('bud').value);$('budOut').textContent=b>=6000?'any budget':'up to '+fmt(b);
+      rows.forEach(([r,i])=>r.classList.toggle('dim',i.amt>b));
+      const n=rows.filter(([,i])=>i.amt<=b).length;if(b<6000)$('cdetail').textContent=n+' of '+rows.length+' trial countries cost '+fmt(b)+' or less per household.'};
+    $('bud').oninput=upd;upd();
+  }
+  // effects
+  const eff={};
+  sheet('effects').filter(r=>r.arm_id==='G-001_POOL'&&r.effect_sd!=='').forEach(r=>(eff[r.outcome_domain]??=[null,null])[Number(r.months_since_transfer)===24?0:1]=Number(r.effect_sd));
+  const list=Object.entries(eff).sort((x,y)=>y[1][0]-x[1][0]);
+  let win=2;
+  function drawEff(){
+    bars('effects',list.map(([k,v])=>({name:cap(k),key:k,v:win===2?v:win===0?[v[0],null]:[null,v[1]],ns:NS[k],fmt:x=>x.toFixed(2)})),i=>{
+      $('edetail').textContent=i.name+': '+(WHAT[i.key]||'')+(NS[i.key]?' Not statistically significant at one or both follow-ups, so treat with caution.':'')});
+  }
+  document.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{win=Number(p.dataset.w);document.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',String(x===p)));drawEff()});
+  drawEff();
+  const tab=c=>{$('tc').setAttribute('aria-pressed',String(c));$('te').setAttribute('aria-pressed',String(!c));$('costView').hidden=!c;$('effView').hidden=c;if(!c)drawEff()};
+  $('tc').onclick=()=>tab(true);$('te').onclick=()=>tab(false);
+  // studies
+  const arms=sheet('arms');
+  const rows=sheet('Evidence Library').filter(r=>r.ID&&clean(r.publish).startsWith('yes')).map(r=>({...r,type:clean(r['Evidence type']),country:clean(r['Country / region']),
+    vintage:Number(r.Year)>=2020?'Recent (2020+)':'Earlier (pre-2020)',comps:COMPS.filter(c=>arms.some(a=>a.study_id===r.ID&&clean(a[c])==='yes'))}));
+  options('type',rows.map(r=>r.type));options('country',rows.flatMap(r=>r.country.split(',').map(s=>s.trim())));options('vintage',rows.map(r=>r.vintage));options('comp',COMPS);
+  function draw(){
+    const q=$('q').value.toLowerCase(),t=$('type').value,c=$('country').value,v=$('vintage').value,k=$('comp').value;
+    const shown=rows.filter(r=>(!t||r.type===t)&&(!c||r.country.split(',').map(s=>s.trim()).includes(c))&&(!v||r.vintage===v)&&(!k||r.comps.includes(k))&&(!q||[r.Title,r.Authors,r['Key findings (paraphrased)']].join(' ').toLowerCase().includes(q)));
+    $('count').textContent=shown.length+' of '+rows.length+' studies';
+    $('list').replaceChildren(...shown.map(r=>{const d=el('div','','study');
+      d.append(el('h3',r.Title),el('div',[r.Authors,r.Year,r['Source / publisher']].filter(Boolean).join(' · '),'m'),el('p',r['Key findings (paraphrased)']));
+      [r.type,r.country,r.status_code].filter(Boolean).forEach(x=>d.append(el('span',x,'tag')));
+      const url=clean(r['DOI Link'])||clean(r['PDF Link']);if(/^https?:\/\//.test(url)){const a=el('a','Open study');a.href=url;d.append(a)}return d}));
+  }
+  document.querySelectorAll('#q,#type,#country,#vintage,#comp').forEach(e=>e.addEventListener('input',draw));draw();
+}
+main().catch(e=>{$('count').textContent='Could not load the data: '+e.message});
+</script></body></html>
