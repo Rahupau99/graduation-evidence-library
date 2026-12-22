@@ -3,8 +3,9 @@
 <title>Does the Graduation approach work?</title>
 <style>
 :root{--bg:#fff;--card:#fff;--ink:#111;--mute:#5b6878;--line:#dcdfe4;--a:#2a78d6;--b:#eb6834;--seg:#eef0f3;--onA:#fff}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--card:#000;--ink:#fff;--mute:#a3acb8;--line:#2b2f36;--a:#5aa2f0;--b:#f08a5d;--seg:#1c1f24;--onA:#000}}
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#000;--ink:#fff;--mute:#a3acb8;--line:#2b2f36;--a:#5aa2f0;--b:#f08a5d;--seg:#1c1f24;--onA:#000}}
+:root[data-theme=dark]{--bg:#000;--card:#000;--ink:#fff;--mute:#a3acb8;--line:#2b2f36;--a:#5aa2f0;--b:#f08a5d;--seg:#1c1f24;--onA:#000}
+ *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
 a{color:var(--a)}.wrap{max-width:1100px;margin:0 auto;padding:0 16px 48px}
 header{padding:24px 0 20px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
@@ -49,8 +50,8 @@ select,input[type=text]{padding:7px;min-width:170px;font:inherit;background:var(
 <header><div class="wrap">
  <div class="top"><div><h1>Does the Graduation approach work?</h1>
  <p class="lead">Graduation gives very poor households a package of support: an asset or cash, food or cash support, training, coaching and savings.</p></div>
- <div><div class="seg" role="group" aria-label="Reading mode"><button id="mg" aria-pressed="true">Quick glimpse</button><button id="md" aria-pressed="false">Deep dive with papers</button></div>
- <p class="modehint" id="hint">Short answers and two charts.</p><p class="modehint" id="upd"></p></div></div>
+ <div><div class="seg" role="group" aria-label="Reading mode"><button id="mg" aria-pressed="true">Quick Glimpse</button><button id="md" aria-pressed="false">Deep Dive with papers</button></div>
+ <button id="th" class="seg" style="border:0;cursor:pointer;color:var(--ink);font:inherit;font-size:14px;padding:8px 16px;margin-left:8px">Day / Night</button><p class="modehint" id="hint">Short answers and two charts.</p><p class="modehint" id="upd"></p></div></div>
 </div></header>
 <div class="wrap"><main>
 <div class="cards">
@@ -97,7 +98,8 @@ function setMode(deep){
 }
 $('mg').onclick=()=>setMode(false);$('md').onclick=()=>{setMode(true)};
 $('more').onclick=()=>{setMode(true);scrollTo({top:0,behavior:'smooth'})};
-setMode(location.hash==='#deep');
+$('th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+ setMode(location.hash==='#deep');
 const WHAT={'income and revenues':'Household income and business revenue.','financial inclusion':'Savings and access to financial services.','assets':'What the household owns, such as livestock and tools.','consumption':'Spending on food and other goods per person.','food security':'Whether the household has enough to eat.','mental health':'Measures such as stress and happiness.','time spent working':'Hours worked, a sign of more productive activity.','political involvement':'Taking part in local decisions and voting.','women empowerment':'Women having a say in household decisions.','physical health':'Reported physical health.'};
 const NS={'physical health':[1,1],'women empowerment':[0,1]};
 function bars(id,items,onpick){
