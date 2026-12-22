@@ -51,7 +51,7 @@ select,input[type=text]{padding:7px;min-width:170px;font:inherit;background:var(
  <div class="top"><div><h1>Does the Graduation approach work?</h1>
  <p class="lead">Graduation gives very poor households a package of support: an asset or cash, food or cash support, training, coaching and savings.</p></div>
  <div><div class="seg" role="group" aria-label="Reading mode"><button id="mg" aria-pressed="true">Quick Glimpse</button><button id="md" aria-pressed="false">Deep Dive with papers</button></div>
- <button id="th" class="seg" style="border:0;cursor:pointer;color:var(--ink);font:inherit;font-size:14px;padding:8px 16px;margin-left:8px">Day / Night</button><p class="modehint" id="hint">Short answers and two charts.</p><p class="modehint" id="upd"></p></div></div>
+<button id="th" aria-label="Switch day or night" style="position:fixed;right:16px;bottom:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer;z-index:9">◐</button><p class="modehint" id="hint">Short answers and two charts.</p><p class="modehint" id="upd"></p></div></div>
 </div></header>
 <div class="wrap"><main>
 <div class="cards">
@@ -98,7 +98,7 @@ function setMode(deep){
 }
 $('mg').onclick=()=>setMode(false);$('md').onclick=()=>{setMode(true)};
 $('more').onclick=()=>{setMode(true);scrollTo({top:0,behavior:'smooth'})};
-$('th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
+$('th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';$('th').textContent=dark?'☾':'☀'};()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
  setMode(location.hash==='#deep');
 const WHAT={'income and revenues':'Household income and business revenue.','financial inclusion':'Savings and access to financial services.','assets':'What the household owns, such as livestock and tools.','consumption':'Spending on food and other goods per person.','food security':'Whether the household has enough to eat.','mental health':'Measures such as stress and happiness.','time spent working':'Hours worked, a sign of more productive activity.','political involvement':'Taking part in local decisions and voting.','women empowerment':'Women having a say in household decisions.','physical health':'Reported physical health.'};
 const NS={'physical health':[1,1],'women empowerment':[0,1]};
