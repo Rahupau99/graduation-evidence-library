@@ -55,7 +55,6 @@ select,input[type=text]{padding:7px;min-width:170px;font:inherit;background:var(
 </div></header>
 <div class="wrap"><main>
 <div class="cards">
- <div class="card"><h2>Does it pay back?</h2><div class="big">5 of 6</div><p>countries in one six-country trial had benefits larger than costs. Honduras did not.</p><p class="deep deep-note">Trial by Banerjee, Duflo and colleagues, 10,495 participants. <a href="https://economics.mit.edu/sites/default/files/2022-08/science.1260799.pdf">Read the paper</a></p></div>
  <div class="card"><h2>Across many studies</h2><div class="big">4.34×</div><p>estimated benefit per unit of cost (preferred scenario).</p><p class="deep deep-note">Other assumptions give 2.51× to 9.55×. Counts consumption benefits only. <a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">Read the meta-analysis</a></p></div>
  <div class="card"><h2>Which parts matter?</h2><div class="big">All 5</div><p>Programmes with all five components tend to do better, especially on assets.</p><p class="deep deep-note">Apart from large transfers, no single component is consistently shown to be necessary or unnecessary. <a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">Source</a></p></div>
  <div class="card"><h2>Can governments run it?</h2><div class="big">Yes, cheaper</div><p>Government-led programmes cost less, so value for money is similar.</p><p class="deep deep-note">They show smaller consumption and income gains. <a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">Source</a></p></div>
@@ -64,28 +63,17 @@ select,input[type=text]{padding:7px;min-width:170px;font:inherit;background:var(
 <section class="panel"><h2>Explore the numbers</h2>
  <div class="tabs" role="group" aria-label="Chart"><button id="tc" aria-pressed="true">Cost</button><button id="te" aria-pressed="false">What improves</button></div>
  <div id="costView">
-  <div id="trialBox">
-  <h3>Six-country trial</h3>
-  <div class="slider"><label for="bud" style="flex-direction:row;align-items:center;gap:8px">My budget per household <input id="bud" type="range" min="1000" max="6000" step="100" value="6000"></label><span class="out" id="budOut"></span></div>
-  <p class="m">Total cost per household in each country of the trial, USD adjusted for purchasing power (2014). Click a country for detail. <span class="deep">Draft figures, awaiting a second check.</span></p>
-  <div id="costs"></div><div class="detail" id="cdetail">Click a country to see how its cost compares.</div>
-  <p class="m">Source: Banerjee, Duflo and colleagues (2015), Science. <a class="deep" href="https://economics.mit.edu/sites/default/files/2022-08/science.1260799.pdf">Read the paper</a></p>
-  </div>
-  <div id="allBox" style="margin-top:28px;border-top:1px solid var(--line)">
+  <div id="allBox">
   <h3>Bayesian Meta-Analysis After 20 Years</h3>
   <div class="slider"><label for="abud" style="flex-direction:row;align-items:center;gap:8px">My budget per household <input id="abud" type="range" min="100" max="3100" step="100" value="3100"></label><span class="out" id="abudOut"></span></div>
-  <p class="m">Median cost per household by country, in 2020 US dollars (nominal). A country stays lit if any of its programme versions fits your budget. Not comparable with the six-country view, which adjusts for purchasing power (2014). Some figures leave out fixed costs or do not say. This view shows cost only, not what each programme improved. <strong>Draft figures, awaiting a second check.</strong></p>
+  <p class="m">Median cost per household by country, in 2020 US dollars (nominal). A country stays lit if any of its programme versions fits your budget. Some figures leave out fixed costs or do not say. This view shows cost only, not what each programme improved. <strong>Draft figures, awaiting a second check.</strong></p>
   <div id="allCosts"></div><div class="detail" id="adetail">Click a country to see each programme version.</div>
   <p class="m">Source: Carter, Jee, Karlan and Premand (2026), Doing Better at Doing Good, World Bank Policy Research Working Paper 11494 and NBER Working Paper 35991. Costs from Data Appendix Table 3. <span class="deep"><a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">World Bank</a> · <a href="https://doi.org/10.3386/w35991">NBER</a></span></p>
   </div>
  </div>
  <div id="effView" hidden>
-  <h3>Six-country trial</h3>
-  <div class="tabs" role="group" aria-label="Follow-up"><button class="pill" data-w="0" aria-pressed="false">About 2 years</button><button class="pill" data-w="1" aria-pressed="false">About 3 years</button><button class="pill" data-w="2" aria-pressed="true">Both</button></div>
-  <p class="m">Longer bar means a bigger effect, in standard deviations. Six countries pooled. Striped bars are not statistically significant.<span class="key" style="background:var(--a)"></span>2 years<span class="key" style="background:var(--b)"></span>3 years after the asset transfer. <span class="deep">Draft figures; compare with Table 3 of the paper.</span></p>
-  <div id="effects"></div><div class="detail" id="edetail">Click an outcome to see what it measures.</div>
-  <div id="meta" style="margin-top:28px;border-top:1px solid var(--line)">
-  <h3>Bayesian Meta-Analysis After 20 Years</h3>
+  <div id="meta">
+  <h3>Bayesian Meta-Analysis After 20 Years: what does it improve?</h3>
   <p class="m">Average effect across studies, compared with households without the programme. Each chart has its own scale. Dollar figures are 2020 US dollars adjusted for purchasing power. Click an outcome for detail.</p>
   <p><strong>Money</strong> <span class="m">(% gain)</span></p><div id="mMoney"></div>
   <p><strong>Well-being</strong> <span class="m">(standard deviations)</span></p><div id="mWell"></div>
@@ -103,7 +91,7 @@ select,input[type=text]{padding:7px;min-width:170px;font:inherit;background:var(
 </section>
 <p class="cta quick"><button id="more">Want the papers behind these answers? Deep dive</button></p>
 </main></div>
-<footer class="wrap" style="border-top:1px solid var(--line);padding-top:16px;margin-top:8px;font-size:14px;color:var(--mute)"> Maintained by <strong style="color:var(--ink)">Rahul Paul</strong> · <a href="https://www.linkedin.com/in/rahupau/" target="_blank" rel="noopener">LinkedIn</a></footer>
+<footer class="wrap" style="border-top:1px solid var(--line);padding-top:16px;margin-top:8px;font-size:14px;color:var(--mute)">Maintained by <strong style="color:var(--ink)">Rahul Paul</strong> · <a href="https://www.linkedin.com/in/rahupau/" target="_blank" rel="noopener">LinkedIn</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const COMPS=['consumption_support','asset_or_cash','training','coaching','savings','health'];
@@ -122,8 +110,6 @@ $('mg').onclick=()=>setMode(false);$('md').onclick=()=>{setMode(true)};
 $('more').onclick=()=>{setMode(true);scrollTo({top:0,behavior:'smooth'})};
 $('th').onclick=()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark';$('th').textContent=dark?'☾':'☀'};()=>{const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;d.dataset.theme=dark?'light':'dark'};
  setMode(location.hash==='#deep');
-const WHAT={'income and revenues':'Household income and business revenue.','financial inclusion':'Savings and access to financial services.','assets':'What the household owns, such as livestock and tools.','consumption':'Spending on food and other goods per person.','food security':'Whether the household has enough to eat.','mental health':'Measures such as stress and happiness.','time spent working':'Hours worked, a sign of more productive activity.','political involvement':'Taking part in local decisions and voting.','women empowerment':'Women having a say in household decisions.','physical health':'Reported physical health.'};
-const NS={'physical health':[1,1],'women empowerment':[0,1]};
 function bars(id,items,onpick){
   const max=Math.max(...items.flatMap(i=>i.v.filter(x=>x!=null)));
   const box=$(id);box.replaceChildren();const rows=[];
@@ -146,31 +132,6 @@ async function main(){
   if(lm&&!isNaN(new Date(lm)))$('upd').textContent='Last updated '+new Date(lm).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
   const wb=XLSX.read(await res.arrayBuffer());
   const sheet=n=>wb.Sheets[n]?XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:''}):[];
-  // costs
-  const names={'G-001_ETH':'Ethiopia','G-001_GHA':'Ghana','G-001_HND':'Honduras','G-001_IND':'India','G-001_PAK':'Pakistan','G-001_PER':'Peru'};
-  const cost=sheet('costs').filter(r=>names[r.arm_id]&&r.cost_type==='total per household').map(r=>({name:names[r.arm_id],amt:Number(r.amount)})).sort((x,y)=>x.amt-y.amt);
-  if(cost.length){
-    const lo=cost[0],fmt=x=>'$'+x.toLocaleString('en-US');
-    const rows=bars('costs',cost.map(c=>({name:c.name,v:[c.amt],fmt,amt:c.amt})),i=>{
-      $('cdetail').textContent=i.name+': '+fmt(i.amt)+' per household, about '+(i.amt/lo.amt).toFixed(1)+' times '+lo.name+"'s cost ("+fmt(lo.amt)+'). Costs depend on local prices, wages and who delivers the programme.'});
-    const upd=()=>{const b=Number($('bud').value);$('budOut').textContent=b>=6000?'any budget':'up to '+fmt(b);
-      rows.forEach(([r,i])=>r.classList.toggle('dim',i.amt>b));
-      const n=rows.filter(([,i])=>i.amt<=b).length;if(b<6000)$('cdetail').textContent=n+' of '+rows.length+' trial countries cost '+fmt(b)+' or less per household.'};
-    $('bud').oninput=upd;upd();
-  }
-  // effects
-  const eff={};
-  sheet('effects').filter(r=>r.arm_id==='G-001_POOL'&&r.effect_sd!=='').forEach(r=>(eff[r.outcome_domain]??=[null,null])[Number(r.months_since_transfer)===24?0:1]=Number(r.effect_sd));
-  const list=Object.entries(eff).sort((x,y)=>y[1][0]-x[1][0]);
-  let win=2;
-  function drawEff(){
-    bars('effects',list.map(([k,v])=>({name:cap(k),key:k,v:win===2?v:win===0?[v[0],null]:[null,v[1]],ns:NS[k],fmt:x=>x.toFixed(2)})),i=>{
-      $('edetail').textContent=i.name+': '+(WHAT[i.key]||'')+(NS[i.key]?' Not statistically significant at one or both follow-ups, so treat with caution.':'')});
-  }
-  document.querySelectorAll('.pill').forEach(p=>p.onclick=()=>{win=Number(p.dataset.w);document.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',String(x===p)));drawEff()});
-  drawEff();
-  const tab=c=>{$('tc').setAttribute('aria-pressed',String(c));$('te').setAttribute('aria-pressed',String(!c));$('costView').hidden=!c;$('effView').hidden=c;if(!c)drawEff()};
-  $('tc').onclick=()=>tab(true);$('te').onclick=()=>tab(false);
   // studies
   const arms=sheet('arms');
   const rows=sheet('Evidence Library').filter(r=>r.ID&&clean(r.publish).startsWith('yes')).map(r=>({...r,type:clean(r['Evidence type']),country:clean(r['Country / region']),
@@ -187,11 +148,9 @@ async function main(){
   }
   document.querySelectorAll('#q,#type,#country,#vintage,#comp').forEach(e=>e.addEventListener('input',draw));draw();
 }
+const COSTS=[{"country":"Somalia","study":"Leight et al. (2025)","arm":"Treatment","cost_per_household":"3090","fixed_costs_included":"Yes"},{"country":"Peru","study":"Banerjee et al. (2015)","arm":"Treatment","cost_per_household":"2973","fixed_costs_included":"Yes"},{"country":"Uganda","study":"Beam et al. (2025)","arm":"Individual coaching","cost_per_household":"2692","fixed_costs_included":"Yes"},{"country":"Uganda","study":"Guilhin et al. (2022)","arm":"T3","cost_per_household":"2527","fixed_costs_included":"Yes"},{"country":"Uganda","study":"Beam et al. (2025)","arm":"Group coaching","cost_per_household":"2401","fixed_costs_included":"Yes"},{"country":"Ghana","study":"Banerjee et al. (2025)","arm":"GUP with savings","cost_per_household":"2277","fixed_costs_included":"Yes"},{"country":"Ghana","study":"Banerjee et al. (2025)","arm":"GUP without savings","cost_per_household":"2277","fixed_costs_included":"Yes"},{"country":"Afghanistan","study":"Bedoya et al. (2019)","arm":"Targeting the Ultra Poor","cost_per_household":"1757","fixed_costs_included":"Yes"},{"country":"Honduras","study":"Banerjee et al. (2015)","arm":"Treatment","cost_per_household":"1549","fixed_costs_included":"Yes"},{"country":"Pakistan","study":"Banerjee et al. (2015)","arm":"Treatment","cost_per_household":"1279","fixed_costs_included":"Yes"},{"country":"Ethiopia","study":"Barker et al. (2024)","arm":"Treatment","cost_per_household":"1161","fixed_costs_included":"Yes"},{"country":"Uganda","study":"Blattman et al. (2016)","arm":"Group Dynamics Training","cost_per_household":"1051","fixed_costs_included":"Yes"},{"country":"Uganda","study":"Blattman et al. (2016)","arm":"No Group Dynamics Training","cost_per_household":"951","fixed_costs_included":"Yes"},{"country":"Bangladesh","study":"Beam et al. (2025)","arm":"Individual coaching","cost_per_household":"854","fixed_costs_included":"Yes"},{"country":"Bangladesh","study":"Beam et al. (2025)","arm":"Group coaching","cost_per_household":"693","fixed_costs_included":"Yes"},{"country":"Nepal","study":"Janzen et al. (2021)","arm":"Full treatment","cost_per_household":"656","fixed_costs_included":"Yes"},{"country":"Mauritania","study":"Bossuroy et al. (2026)","arm":"Full","cost_per_household":"632","fixed_costs_included":"not shown"},{"country":"Nicaragua","study":"Macours et al. (2022)","arm":"CCT and Grant","cost_per_household":"624","fixed_costs_included":"Yes"},{"country":"Bangladesh","study":"Beam et al. (2025)","arm":"Light individual coaching","cost_per_household":"601","fixed_costs_included":"Yes"},{"country":"Philippines","study":"Beam et al. (2025)","arm":"Individual asset; individual coaching","cost_per_household":"576","fixed_costs_included":"Yes"},{"country":"Kenya","study":"Brudevold-Newman et al. (2024)","arm":"Franchise treatment","cost_per_household":"555","fixed_costs_included":"Yes"},{"country":"Mauritania","study":"Bossuroy et al. (2026)","arm":"Capital","cost_per_household":"546","fixed_costs_included":"not shown"},{"country":"Senegal","study":"Bossuroy et al. (2026)","arm":"Full package","cost_per_household":"456","fixed_costs_included":"not shown"},{"country":"Philippines","study":"IPA (2022)","arm":"T1 group asset and group coaching","cost_per_household":"452","fixed_costs_included":"Yes"},{"country":"Nepal","study":"Janzen et al. (2021)","arm":"No values based training","cost_per_household":"438","fixed_costs_included":"Yes"},{"country":"Philippines","study":"Beam et al. (2025)","arm":"Individual asset; group coaching","cost_per_household":"422","fixed_costs_included":"Yes"},{"country":"Zambia","study":"Botea et al. (2023)","arm":"Full package with consumption support","cost_per_household":"418","fixed_costs_included":"Yes"},{"country":"Senegal","study":"Bossuroy et al. (2026)","arm":"Graduation package","cost_per_household":"415","fixed_costs_included":"not shown"},{"country":"Mauritania","study":"Bossuroy et al. (2026)","arm":"Psychosocial","cost_per_household":"387","fixed_costs_included":"not shown"},{"country":"Zambia","study":"Botea et al. (2023)","arm":"Full package without consumption support","cost_per_household":"384","fixed_costs_included":"Yes"},{"country":"Congo, Dem. Rep.","study":"Angelucci et al. (2023)","arm":"Stronger Nations Stronger Women","cost_per_household":"376","fixed_costs_included":"Yes"},{"country":"Cote d'Ivoire","study":"Marguerie et al. (2023)","arm":"Cash grant","cost_per_household":"336","fixed_costs_included":"Yes"},{"country":"Kenya","study":"Gobin et al. (2017)","arm":"REAP full package","cost_per_household":"331","fixed_costs_included":"No"},{"country":"Burkina Faso","study":"Bossuroy et al. (2026)","arm":"Full","cost_per_household":"307","fixed_costs_included":"not shown"},{"country":"Cote d'Ivoire","study":"Marguerie et al. (2023)","arm":"Cash grant + repayment","cost_per_household":"297","fixed_costs_included":"Yes"},{"country":"Kenya","study":"Gobin et al. (2017)","arm":"REAP small package","cost_per_household":"276","fixed_costs_included":"No"},{"country":"Burkina Faso","study":"Bossuroy et al. (2026)","arm":"Graduation","cost_per_household":"268","fixed_costs_included":"not shown"},{"country":"Niger","study":"Bossuroy et al. (2022)","arm":"Full arm","cost_per_household":"260","fixed_costs_included":"Yes"},{"country":"Uganda","study":"Sedlmayr et al. (2020)","arm":"Microenterprise program (A2 and B2)","cost_per_household":"243","fixed_costs_included":"Yes"},{"country":"Bangladesh","study":"Rahman et al. (2021)","arm":"Hybrid UPG","cost_per_household":"219","fixed_costs_included":"Unclear"},{"country":"Niger","study":"Bossuroy et al. (2022)","arm":"Capital arm","cost_per_household":"215","fixed_costs_included":"Yes"},{"country":"Yemen","study":"Brune et al. (2022)","arm":"Treatment","cost_per_household":"211","fixed_costs_included":"No"},{"country":"India","study":"Banerjee et al. (2021)","arm":"TUP program","cost_per_household":"208","fixed_costs_included":"Yes"},{"country":"Senegal","study":"Bossuroy et al. (2026)","arm":"Psychosocial package","cost_per_household":"190","fixed_costs_included":"not shown"},{"country":"Burkina Faso","study":"Bossuroy et al. (2026)","arm":"Psychosocial","cost_per_household":"148","fixed_costs_included":"not shown"},{"country":"Niger","study":"Bossuroy et al. (2022)","arm":"Psychosocial arm","cost_per_household":"118","fixed_costs_included":"Yes"},{"country":"Chad","study":"Premand et al. (2024)","arm":"Economic inclusion program","cost_per_household":"113","fixed_costs_included":"Yes"},{"country":"Uganda","study":"Mahmud et al. (2026)","arm":"Treatment","cost_per_household":"102","fixed_costs_included":"Yes"}];
 async function allCountries(){
-  const res=await fetch('graduation_costs_by_country_draft.csv',{cache:'no-store'});
-  if(!res.ok) throw new Error('cost file not found');
-  const wb=XLSX.read(await res.text(),{type:'string'});
-  const data=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}).map(r=>({country:r.country,study:r.study,arm:r.arm,amt:Number(r.cost_per_household),fixed:r.fixed_costs_included})).filter(r=>r.amt>0);
+  const data=COSTS.map(r=>({country:r.country,study:r.study,arm:r.arm,amt:Number(r.cost_per_household),fixed:r.fixed_costs_included}));
   const fmt=x=>'$'+Math.round(x).toLocaleString('en-US');
   const median=a=>{const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
   const by={};data.forEach(r=>(by[r.country]??=[]).push(r));
@@ -222,6 +181,8 @@ function metaEffects(){
     ['Self-employment',8,'from 29% in the comparison group (95% interval 5 to 10 points). 24 studies.'],
     ['Any work',4,'from 33% in the comparison group (95% interval 1 to 9 points). 22 studies.']]);
 }
+const tab=c=>{$('tc').setAttribute('aria-pressed',String(c));$('te').setAttribute('aria-pressed',String(!c));$('costView').hidden=!c;$('effView').hidden=c;if(!c)metaEffects()};
+$('tc').onclick=()=>tab(true);$('te').onclick=()=>tab(false);
 metaEffects();
 allCountries().catch(e=>{$('adetail').textContent='Could not load the data: '+e.message});
 main().catch(e=>{$('count').textContent='Could not load the data: '+e.message});
