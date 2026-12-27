@@ -64,23 +64,35 @@ select,input[type=text]{padding:7px;min-width:170px;font:inherit;background:var(
 <section class="panel"><h2>Explore the numbers</h2>
  <div class="tabs" role="group" aria-label="Chart"><button id="tc" aria-pressed="true">Cost</button><button id="te" aria-pressed="false">What improves</button></div>
  <div id="costView">
-  <div class="tabs" role="group" aria-label="Cost data"><button id="s6" aria-pressed="true">Six-country trial</button><button id="sall" aria-pressed="false">All countries</button></div>
   <div id="trialBox">
+  <h3>Six-country trial</h3>
   <div class="slider"><label for="bud" style="flex-direction:row;align-items:center;gap:8px">My budget per household <input id="bud" type="range" min="1000" max="6000" step="100" value="6000"></label><span class="out" id="budOut"></span></div>
   <p class="m">Total cost per household in each country of the trial, USD adjusted for purchasing power (2014). Click a country for detail. <span class="deep">Draft figures, awaiting a second check.</span></p>
   <div id="costs"></div><div class="detail" id="cdetail">Click a country to see how its cost compares.</div>
+  <p class="m">Source: Banerjee, Duflo and colleagues (2015), Science. <a class="deep" href="https://economics.mit.edu/sites/default/files/2022-08/science.1260799.pdf">Read the paper</a></p>
   </div>
-  <div id="allBox" hidden>
+  <div id="allBox" style="margin-top:28px;border-top:1px solid var(--line)">
+  <h3>Bayesian Meta-Analysis After 20 Years</h3>
   <div class="slider"><label for="abud" style="flex-direction:row;align-items:center;gap:8px">My budget per household <input id="abud" type="range" min="100" max="3100" step="100" value="3100"></label><span class="out" id="abudOut"></span></div>
   <p class="m">Median cost per household by country, in 2020 US dollars (nominal). A country stays lit if any of its programme versions fits your budget. Not comparable with the six-country view, which adjusts for purchasing power (2014). Some figures leave out fixed costs or do not say. This view shows cost only, not what each programme improved. <strong>Draft figures, awaiting a second check.</strong></p>
   <div id="allCosts"></div><div class="detail" id="adetail">Click a country to see each programme version.</div>
-  <p class="m">Source: <a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">World Bank working paper</a>, Data Appendix Table 3. A newer version by Carter, Jee, Karlan and Premand is <a href="https://doi.org/10.3386/w35991">NBER Working Paper 35991</a>.</p>
+  <p class="m">Source: Carter, Jee, Karlan and Premand (2026), Doing Better at Doing Good, World Bank Policy Research Working Paper 11494 and NBER Working Paper 35991. Costs from Data Appendix Table 3. <span class="deep"><a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">World Bank</a> · <a href="https://doi.org/10.3386/w35991">NBER</a></span></p>
   </div>
  </div>
  <div id="effView" hidden>
+  <h3>Six-country trial</h3>
   <div class="tabs" role="group" aria-label="Follow-up"><button class="pill" data-w="0" aria-pressed="false">About 2 years</button><button class="pill" data-w="1" aria-pressed="false">About 3 years</button><button class="pill" data-w="2" aria-pressed="true">Both</button></div>
   <p class="m">Longer bar means a bigger effect, in standard deviations. Six countries pooled. Striped bars are not statistically significant.<span class="key" style="background:var(--a)"></span>2 years<span class="key" style="background:var(--b)"></span>3 years after the asset transfer. <span class="deep">Draft figures; compare with Table 3 of the paper.</span></p>
   <div id="effects"></div><div class="detail" id="edetail">Click an outcome to see what it measures.</div>
+  <div id="meta" style="margin-top:28px;border-top:1px solid var(--line)">
+  <h3>Bayesian Meta-Analysis After 20 Years</h3>
+  <p class="m">Average effect across studies, compared with households without the programme. Each chart has its own scale. Dollar figures are 2020 US dollars adjusted for purchasing power. Click an outcome for detail.</p>
+  <p><strong>Money</strong> <span class="m">(% gain)</span></p><div id="mMoney"></div>
+  <p><strong>Well-being</strong> <span class="m">(standard deviations)</span></p><div id="mWell"></div>
+  <p><strong>Work</strong> <span class="m">(percentage points)</span></p><div id="mWork"></div>
+  <div class="detail" id="mdetail">Savings also rose, by $55 (2020 PPP).</div>
+  <p class="m">Source: Carter, Jee, Karlan and Premand (2026), Doing Better at Doing Good, World Bank Policy Research Working Paper 11494 and NBER Working Paper 35991. Figures from Appendix Table A.3 of the World Bank version. <strong>Draft figures, awaiting a second check.</strong> <span class="deep"><a href="https://documents1.worldbank.org/curated/en/099238110302624489/pdf/IDU-48060103-2448-48b5-889b-1078d2814e67.pdf">World Bank</a> · <a href="https://doi.org/10.3386/w35991">NBER</a></span></p>
+  </div>
  </div>
 </section>
 
@@ -91,7 +103,7 @@ select,input[type=text]{padding:7px;min-width:170px;font:inherit;background:var(
 </section>
 <p class="cta quick"><button id="more">Want the papers behind these answers? Deep dive</button></p>
 </main></div>
-<footer class="wrap" style="border-top:1px solid var(--line);padding-top:16px;margin-top:8px;font-size:14px;color:var(--mute)"><p>Meta-analysis: Carter, S., Jee, E., Karlan, D. and Premand, P. (2026). <a href="https://doi.org/10.3386/w35991">Doing Better at Doing Good: Lessons from a Bayesian Meta-Analysis After 20 Years of Poverty Graduation Programs</a>. NBER Working Paper 35991.</p>Maintained by <strong style="color:var(--ink)">Rahul Paul</strong> · <a href="https://www.linkedin.com/in/rahupau/" target="_blank" rel="noopener">LinkedIn</a></footer>
+<footer class="wrap" style="border-top:1px solid var(--line);padding-top:16px;margin-top:8px;font-size:14px;color:var(--mute)"><p>Meta-analysis: Carter, S., Jee, E., Karlan, D. and Premand, P. (2026). Doing Better at Doing Good: Lessons from a Bayesian Meta-Analysis After 20 Years of Poverty Graduation Programs. <a class="deep" href="https://doi.org/10.3386/w35991">Read the paper</a></p>Maintained by <strong style="color:var(--ink)">Rahul Paul</strong> · <a href="https://www.linkedin.com/in/rahupau/" target="_blank" rel="noopener">LinkedIn</a></footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 const COMPS=['consumption_support','asset_or_cash','training','coaching','savings','health'];
@@ -176,8 +188,6 @@ async function main(){
   document.querySelectorAll('#q,#type,#country,#vintage,#comp').forEach(e=>e.addEventListener('input',draw));draw();
 }
 async function allCountries(){
-  const show=all=>{$('s6').setAttribute('aria-pressed',String(!all));$('sall').setAttribute('aria-pressed',String(all));$('trialBox').hidden=all;$('allBox').hidden=!all};
-  $('s6').onclick=()=>show(false);$('sall').onclick=()=>show(true);
   const res=await fetch('graduation_costs_by_country_draft.csv',{cache:'no-store'});
   if(!res.ok) throw new Error('cost file not found');
   const wb=XLSX.read(await res.text(),{type:'string'});
@@ -194,6 +204,25 @@ async function allCountries(){
     $('adetail').textContent=fit.length+' of '+data.length+' programme versions, in '+new Set(fit.map(r=>r.country)).size+' countries, '+(max?'have a cost figure.':'cost '+fmt(b)+' or less per household.')+' Click a country for detail.'};
   $('abud').oninput=upd;upd();
 }
+function metaEffects(){
+  const pct=x=>'+'+x+'%',sd=x=>x.toFixed(2),pp=x=>'+'+x;
+  const draw=(id,fmt,list)=>bars(id,list.map(([name,v,info])=>({name,v:[v],info,fmt})),i=>{$('mdetail').textContent=i.name+': '+i.info});
+  draw('mMoney',pct,[
+    ['Assets',40,'+$282 on a comparison average of $710 (95% interval $167 to $403). 29 studies.'],
+    ['Income',15,'+$28 a month on a comparison average of $190 (95% interval $21 to $35). 38 studies.'],
+    ['Consumption',11,'+$38 a month on a comparison average of $361 (95% interval $29 to $47). 38 studies.']]);
+  draw('mWell',sd,[
+    ['Food security',0.20,'95% interval 0.13 to 0.26. 29 studies.'],
+    ['Life satisfaction',0.20,'95% interval 0.10 to 0.30. 8 studies.'],
+    ['Mental health',0.10,'95% interval 0.07 to 0.13. 22 studies.'],
+    ['Aspirations',0.09,'95% interval 0.05 to 0.13. 9 studies.'],
+    ['Women\u2019s agency',0.09,'95% interval 0.05 to 0.14. 14 studies.'],
+    ['Empowerment',0.08,'95% interval 0.03 to 0.12. 12 studies.']]);
+  draw('mWork',pp,[
+    ['Self-employment',8,'from 29% in the comparison group (95% interval 5 to 10 points). 24 studies.'],
+    ['Any work',4,'from 33% in the comparison group (95% interval 1 to 9 points). 22 studies.']]);
+}
+metaEffects();
 allCountries().catch(e=>{$('adetail').textContent='Could not load the data: '+e.message});
 main().catch(e=>{$('count').textContent='Could not load the data: '+e.message});
 </script></body></html>
